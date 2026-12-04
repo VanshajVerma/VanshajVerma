@@ -4,8 +4,8 @@
 <style>text{font-family:Arial,sans-serif;fill:#c9d1d9;font-size:14px}.title{fill:#38bdf8;font-size:18px;font-weight:600}.muted{fill:#9ca3af;font-size:11px}.value{fill:#f0f6fc;font-weight:600}</style>
 <rect width="100%" height="100%" rx="8" fill="#0d1117"/>
 <text x="24" y="32" class="title">Contribution streaks - past year</text>
-<text x="90" y="90" text-anchor="middle" class="value" style="font-size:26px">627</text><text x="90" y="120" text-anchor="middle">Contributions</text>
-<text x="270" y="90" text-anchor="middle" class="value" style="font-size:26px">1 day</text><text x="270" y="120" text-anchor="middle">Current streak</text>
+<text x="90" y="90" text-anchor="middle" class="value" style="font-size:26px">628</text><text x="90" y="120" text-anchor="middle">Contributions</text>
+<text x="270" y="90" text-anchor="middle" class="value" style="font-size:26px">2 days</text><text x="270" y="120" text-anchor="middle">Current streak</text>
 <text x="450" y="90" text-anchor="middle" class="value" style="font-size:26px">9 days</text><text x="450" y="120" text-anchor="middle">Longest streak</text>
 <text x="24" y="166" class="muted">Updated 2026-12-04 UTC</text>
 </svg>
