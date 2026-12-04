@@ -1,5 +1,9 @@
 name: Refresh profile statistics
 
+# Renders the original github-readme-stats, streak-stats and activity-graph cards
+# inside Actions and commits them, so the README never depends on rate-limited
+# public deployments that intermittently return 402/503.
+
 on:
   schedule:
     - cron: "23 6,18 * * *"
@@ -7,53 +11,106 @@ on:
   push:
     branches: [main]
     paths:
-      - scripts/update-profile-stats.mjs
-      - scripts/update-profile-stats.test.mjs
-      - .github/workflows/profile-stats.yml
-  pull_request:
-    paths:
-      - scripts/update-profile-stats.mjs
-      - scripts/update-profile-stats.test.mjs
       - .github/workflows/profile-stats.yml
 
 permissions:
   contents: read
 
 concurrency:
-  group: profile-stats-${{ github.ref }}
+  group: profile-stats
   cancel-in-progress: false
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: "24"
-      - run: node --test scripts/update-profile-stats.test.mjs
+env:
+  STATS_USER: VanshajVerma
+  STAGING: ${{ github.workspace }}/.stats-staging
+  # Pinned upstream sources for the cards that have no packaged Action.
+  ACTIVITY_GRAPH_SHA: ac2deae3056472010f5bf38906287edaa84b97d5
+  STREAK_STATS_SHA: 74c6ece2c615b8efbbee6f39be302c74749eae45
 
+jobs:
   refresh:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: test
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+
+      - name: Prepare staging directory
+        run: mkdir -p "$STAGING"
+
+      - name: Stats card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=VanshajVerma&card_width=400&hide_rank=true&line_height=24&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=38BDF8
+          path: .stats-staging/github-stats.svg
+          token: ${{ github.token }}
+          fail_on_error: "true"
+
+      - name: Top languages card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=VanshajVerma&card_width=400&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8
+          path: .stats-staging/top-languages.svg
+          token: ${{ github.token }}
+          fail_on_error: "true"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-      - name: Generate and validate all four cards
+
+      - name: Activity graph card
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/update-profile-stats.mjs
-      - name: Publish only a successful snapshot
+          TOKEN: ${{ github.token }}
+          PORT: "5100"
+        run: |
+          git clone -q https://github.com/Ashutosh00710/github-readme-activity-graph "$RUNNER_TEMP/activity"
+          cd "$RUNNER_TEMP/activity"
+          git checkout -q "$ACTIVITY_GRAPH_SHA"
+          npm ci --no-audit --no-fund --ignore-scripts
+          npx tsc
+          node dist/main.js &
+          for _ in $(seq 30); do curl -sf -o /dev/null "http://localhost:$PORT/" && break; sleep 1; done
+          curl -sf --max-time 60 -o "$STAGING/activity-graph.svg" \
+            "http://localhost:$PORT/graph?username=$STATS_USER&theme=tokyo-night&hide_border=true&bg_color=0D1117&color=38BDF8&line=38BDF8&point=ffffff"
+
+      - name: Streak card
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q https://github.com/DenverCoder1/github-readme-streak-stats "$RUNNER_TEMP/streak"
+          cd "$RUNNER_TEMP/streak"
+          git checkout -q "$STREAK_STATS_SHA"
+          composer install --no-dev --no-interaction --quiet
+          php -S localhost:8000 -t src > /dev/null 2>&1 &
+          for _ in $(seq 30); do curl -s -o /dev/null "http://localhost:8000/" && break; sleep 1; done
+          curl -sf --max-time 60 -o "$STAGING/contribution-streak.svg" \
+            "http://localhost:8000/?user=$STATS_USER&theme=tokyonight&hide_border=true&background=0D1117&ring=38BDF8&fire=38BDF8&currStreakLabel=38BDF8"
+
+      # The upstream renderers answer HTTP 200 with an error card on failure,
+      # so require each card's success marker before replacing the last good snapshot.
+      - name: Validate cards
+        run: |
+          check() {
+            local file="$STAGING/$1" marker="$2"
+            if [ ! -s "$file" ] || ! grep -q "<svg" "$file" || ! grep -q "$marker" "$file" \
+               || grep -qiE "something (went wrong|unexpected)" "$file"; then
+              echo "::error::$1 is missing or is an error card"; head -c 600 "$file" 2>/dev/null; exit 1
+            fi
+          }
+          check github-stats.svg "Total Stars"
+          check top-languages.svg "Most Used Languages"
+          check activity-graph.svg "Contribution Graph"
+          check contribution-streak.svg "Current Streak"
+          mkdir -p assets/stats
+          cp "$STAGING"/*.svg assets/stats/
+
+      - name: Publish snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
