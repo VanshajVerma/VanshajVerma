@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="230" viewBox="0 0 840 230" role="img" aria-labelledby="title description">
+<title id="title">Contribution activity - past 31 days</title>
+<desc id="description">GitHub profile snapshot updated 2026-12-04 UTC. Contribution activity - past 31 days.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#c9d1d9;font-size:14px}.title{fill:#38bdf8;font-size:18px;font-weight:600}.muted{fill:#9ca3af;font-size:11px}.value{fill:#f0f6fc;font-weight:600}</style>
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/>
+<text x="24" y="32" class="title">Contribution activity - past 31 days</text>
+<path d="M48 60V170H798" fill="none" stroke="#30363d"/>
+<text x="36" y="69" text-anchor="end" class="muted">17</text>
+<text x="36" y="174" text-anchor="end" class="muted">0</text>
+<polyline points="48,163.8235294117647 73,145.2941176470588 98,157.64705882352942 123,170 148,170 173,157.64705882352942 198,65 223,139.11764705882354 248,151.47058823529412 273,114.41176470588235 298,170 323,170 348,163.8235294117647 373,163.8235294117647 398,170 423,170 448,151.47058823529412 473,170 498,170 523,170 548,170 573,151.47058823529412 598,132.94117647058823 623,170 648,170 673,170 698,102.05882352941177 723,170 748,170 773,145.2941176470588 798,170" fill="none" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="48" cy="163.8235294117647" r="3" fill="#38bdf8"><title>2026-11-04: 1 contributions</title></circle>
+<circle cx="73" cy="145.2941176470588" r="3" fill="#38bdf8"><title>2026-11-05: 4 contributions</title></circle>
+<circle cx="98" cy="157.64705882352942" r="3" fill="#38bdf8"><title>2026-11-06: 2 contributions</title></circle>
+<circle cx="123" cy="170" r="3" fill="#38bdf8"><title>2026-11-07: 0 contributions</title></circle>
+<circle cx="148" cy="170" r="3" fill="#38bdf8"><title>2026-11-08: 0 contributions</title></circle>
+<circle cx="173" cy="157.64705882352942" r="3" fill="#38bdf8"><title>2026-11-09: 2 contributions</title></circle>
+<circle cx="198" cy="65" r="3" fill="#38bdf8"><title>2026-11-10: 17 contributions</title></circle>
+<circle cx="223" cy="139.11764705882354" r="3" fill="#38bdf8"><title>2026-11-11: 5 contributions</title></circle>
+<circle cx="248" cy="151.47058823529412" r="3" fill="#38bdf8"><title>2026-11-12: 3 contributions</title></circle>
+<circle cx="273" cy="114.41176470588235" r="3" fill="#38bdf8"><title>2026-11-13: 9 contributions</title></circle>
+<circle cx="298" cy="170" r="3" fill="#38bdf8"><title>2026-11-14: 0 contributions</title></circle>
+<circle cx="323" cy="170" r="3" fill="#38bdf8"><title>2026-11-15: 0 contributions</title></circle>
+<circle cx="348" cy="163.8235294117647" r="3" fill="#38bdf8"><title>2026-11-16: 1 contributions</title></circle>
+<circle cx="373" cy="163.8235294117647" r="3" fill="#38bdf8"><title>2026-11-17: 1 contributions</title></circle>
+<circle cx="398" cy="170" r="3" fill="#38bdf8"><title>2026-11-18: 0 contributions</title></circle>
+<circle cx="423" cy="170" r="3" fill="#38bdf8"><title>2026-11-19: 0 contributions</title></circle>
+<circle cx="448" cy="151.47058823529412" r="3" fill="#38bdf8"><title>2026-11-20: 3 contributions</title></circle>
+<circle cx="473" cy="170" r="3" fill="#38bdf8"><title>2026-11-21: 0 contributions</title></circle>
+<circle cx="498" cy="170" r="3" fill="#38bdf8"><title>2026-11-22: 0 contributions</title></circle>
+<circle cx="523" cy="170" r="3" fill="#38bdf8"><title>2026-11-23: 0 contributions</title></circle>
+<circle cx="548" cy="170" r="3" fill="#38bdf8"><title>2026-11-24: 0 contributions</title></circle>
+<circle cx="573" cy="151.47058823529412" r="3" fill="#38bdf8"><title>2026-11-25: 3 contributions</title></circle>
+<circle cx="598" cy="132.94117647058823" r="3" fill="#38bdf8"><title>2026-11-26: 6 contributions</title></circle>
+<circle cx="623" cy="170" r="3" fill="#38bdf8"><title>2026-11-27: 0 contributions</title></circle>
+<circle cx="648" cy="170" r="3" fill="#38bdf8"><title>2026-11-28: 0 contributions</title></circle>
+<circle cx="673" cy="170" r="3" fill="#38bdf8"><title>2026-11-29: 0 contributions</title></circle>
+<circle cx="698" cy="102.05882352941177" r="3" fill="#38bdf8"><title>2026-11-30: 11 contributions</title></circle>
+<circle cx="723" cy="170" r="3" fill="#38bdf8"><title>2026-12-01: 0 contributions</title></circle>
+<circle cx="748" cy="170" r="3" fill="#38bdf8"><title>2026-12-02: 0 contributions</title></circle>
+<circle cx="773" cy="145.2941176470588" r="3" fill="#38bdf8"><title>2026-12-03: 4 contributions</title></circle>
+<circle cx="798" cy="170" r="3" fill="#38bdf8"><title>2026-12-04: 0 contributions</title></circle>
+<text x="48" y="193" class="muted">2026-11-04</text>
+<text x="798" y="193" text-anchor="end" class="muted">2026-12-04</text>
+<text x="24" y="216" class="muted">Updated 2026-12-04 UTC</text>
+</svg>

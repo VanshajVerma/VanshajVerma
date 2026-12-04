@@ -1,0 +1,67 @@
+name: Refresh profile statistics
+
+on:
+  schedule:
+    - cron: "23 6,18 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/update-profile-stats.mjs
+      - scripts/update-profile-stats.test.mjs
+      - .github/workflows/profile-stats.yml
+  pull_request:
+    paths:
+      - scripts/update-profile-stats.mjs
+      - scripts/update-profile-stats.test.mjs
+      - .github/workflows/profile-stats.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-stats-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - run: node --test scripts/update-profile-stats.test.mjs
+
+  refresh:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - name: Generate and validate all four cards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/update-profile-stats.mjs
+      - name: Publish only a successful snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats/
+          if git diff --cached --quiet; then
+            echo "Profile statistics are unchanged."
+            exit 0
+          fi
+          git commit -m "Refresh profile statistics"
+          git pull --rebase origin main
+          git push origin HEAD:main

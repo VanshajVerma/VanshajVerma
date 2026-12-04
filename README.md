@@ -109,13 +109,42 @@ flowchart LR
 ### 📊 GitHub Telemetry &amp; Activity
 
 <div align="center">
-  <img width="400" src="https://github-readme-stats.vercel.app/api?username=VanshajVerma&amp;card_width=400&amp;hide_rank=true&amp;line_height=24&amp;show_icons=true&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=0D1117&amp;title_color=38BDF8&amp;icon_color=38BDF8" alt="GitHub statistics based on publicly accessible data; commits from the last year" />
-  <img width="400" src="https://github-readme-stats.vercel.app/api/top-langs/?username=VanshajVerma&amp;card_width=400&amp;layout=compact&amp;langs_count=8&amp;theme=tokyonight&amp;hide_border=true&amp;bg_color=0D1117&amp;title_color=38BDF8" alt="Most used languages in public repositories" />
+  <img width="400" src="./assets/stats/github-stats.svg" alt="Public GitHub statistics; commits, pull requests, and issues from the past year" />
+  <img width="400" src="./assets/stats/top-languages.svg" alt="Most used languages by bytes across owned public non-fork repositories" />
   <br /><br />
-  <img src="https://streak-stats.demolab.com?user=VanshajVerma&amp;theme=tokyonight&amp;hide_border=true&amp;background=0D1117&amp;ring=38BDF8&amp;fire=38BDF8&amp;currStreakLabel=38BDF8" alt="GitHub contribution streak" />
+  <img src="./assets/stats/contribution-streak.svg" width="540" alt="GitHub contribution totals and streaks within the past year" />
   <br /><br />
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=VanshajVerma&amp;theme=tokyo-night&amp;hide_border=true&amp;bg_color=0D1117&amp;color=38BDF8&amp;line=38BDF8&amp;point=ffffff" width="100%" alt="GitHub contribution activity graph" />
+  <img src="./assets/stats/activity-graph.svg" width="100%" alt="Daily GitHub contribution activity over the past 31 days" />
 </div>
+
+<details>
+<summary>About these statistics</summary>
+
+These are repository-hosted snapshots, not live third-party image services. The
+[refresh workflow](./.github/workflows/profile-stats.yml) updates them twice daily
+and can also be run manually from the Actions tab. Each card shows its last
+successful update date. Failed refreshes leave the published images unchanged;
+check the workflow's logs if the date becomes stale. No personal access token or
+external hosting is required: automation uses the repository's built-in token.
+Keep Actions and workflow write permissions enabled. GitHub may disable scheduled
+workflows after 60 days without repository activity; re-enable the schedule in
+Actions if that happens. Existing images remain visible even if automation stops.
+
+Stars and language byte percentages cover owned public non-fork repositories.
+Commit, pull request, and issue contributions cover public repositories over
+GitHub's rolling year; commits follow GitHub's contribution rules, not every
+commit on every branch. Language percentages use all detected language bytes,
+with the eight largest languages displayed. Calendar totals and streaks use the
+anonymous public profile calendar, which may include anonymized private
+contribution counts if enabled in GitHub profile settings. Streaks are bounded
+to the past 365 days, not all-time records; a day still in progress does not
+break yesterday's streak.
+
+For local verification, use Node.js 24 or newer:
+`node --test scripts/update-profile-stats.test.mjs`. To refresh locally, run
+`GH_TOKEN="$(gh auth token)" node scripts/update-profile-stats.mjs`.
+
+</details>
 
 ---
 

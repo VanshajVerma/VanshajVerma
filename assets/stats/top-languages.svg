@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="210" viewBox="0 0 400 210" role="img" aria-labelledby="title description">
+<title id="title">Most used languages</title>
+<desc id="description">GitHub profile snapshot updated 2026-12-04 UTC. Most used languages.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#c9d1d9;font-size:14px}.title{fill:#38bdf8;font-size:18px;font-weight:600}.muted{fill:#9ca3af;font-size:11px}.value{fill:#f0f6fc;font-weight:600}</style>
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/>
+<text x="24" y="32" class="title">Most used languages</text>
+<text x="24" y="64" >Python</text><text x="24" y="77" class="muted">46.3%</text>
+<text x="210" y="64" >JavaScript</text><text x="210" y="77" class="muted">20.7%</text>
+<text x="24" y="96" >Java</text><text x="24" y="109" class="muted">19.8%</text>
+<text x="210" y="96" >CSS</text><text x="210" y="109" class="muted">8.7%</text>
+<text x="24" y="128" >C</text><text x="24" y="141" class="muted">3.2%</text>
+<text x="210" y="128" >HTML</text><text x="210" y="141" class="muted">1.2%</text>
+<text x="24" y="160" >Makefile</text><text x="24" y="173" class="muted">0.0%</text>
+<text x="24" y="196" class="muted">Updated 2026-12-04 UTC</text>
+</svg>
