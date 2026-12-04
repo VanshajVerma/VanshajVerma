@@ -106,6 +106,14 @@ flowchart LR
 
 ---
 
+### 📌 Featured Projects
+
+<div align="center">
+  <a href="https://github.com/VanshajVerma/SmartRoute"><img width="400" src="./assets/stats/repo-smartroute.svg" alt="SmartRoute: send each LLM request to the cheapest model that can handle it" /></a>
+</div>
+
+---
+
 ### 📊 GitHub Telemetry &amp; Activity
 
 <!-- Cards are rendered by .github/workflows/profile-stats.yml and committed to assets/stats/. -->

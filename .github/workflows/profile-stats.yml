@@ -60,6 +60,15 @@ jobs:
           token: ${{ github.token }}
           fail_on_error: "true"
 
+      - name: SmartRoute repository card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: pin
+          options: username=VanshajVerma&repo=SmartRoute&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=38BDF8&icon_color=38BDF8&description_lines_count=2
+          path: .stats-staging/repo-smartroute.svg
+          token: ${{ github.token }}
+          fail_on_error: "true"
+
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
@@ -110,6 +119,7 @@ jobs:
           check top-languages.svg "Most Used Languages"
           check activity-graph.svg "Contribution Graph"
           check contribution-streak.svg "Current Streak"
+          check repo-smartroute.svg "SmartRoute"
           mkdir -p assets/stats
           cp "$STAGING"/*.svg assets/stats/
 
